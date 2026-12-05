@@ -1,0 +1,93 @@
+Build a premium, award-level personal portfolio website. It should feel like a studio-grade site: calm, confident, editorial, very polished, with generous whitespace, exceptional typography, and smooth micro-interactions everywhere. It must never lag and must be flawless on mobile.
+
+My all Info i have Attached above u can find it and use it
+
+RULES ON CONTENT: Never fabricate stats, metrics, clients, or testimonials. If a number is not in my info, don't show it. If something is missing, use a clearly marked placeholder I can replace. Copy must be short, sharp, human. Prefer short sentences. Occasional two-word sentences are fine for rhythm. Use the words "quiet" or "real" at most once each across the whole site, only where they read naturally.
+
+=== TECH STACK ===
+React + TypeScript + Vite + Tailwind CSS + shadcn/ui primitives, Framer Motion for animation, Lenis for smooth scrolling, lucide-react icons, next-themes (or equivalent) for theming. Design tokens as CSS variables (HSL) so every theme and mode is just a variable swap.
+
+=== TYPOGRAPHY (very important) ===
+- Display/headlines: "Instrument Serif" (Google Fonts), large, tight tracking (-0.02em to -0.04em), line-height 0.95-1.05.
+- Body/UI: "Geist" or "Inter" with optical sizing, 16-18px body, line-height 1.6, max line length ~60ch.
+- Labels/numbers/metadata: "Geist Mono" or "JetBrains Mono", small uppercase, wide tracking.
+- Fluid type scale using clamp() so headings scale smoothly from mobile to 4K. Hero headline around clamp(3rem, 9vw, 9rem).
+- Hero headline contains exactly ONE italic word in Instrument Serif Italic for emphasis. Each section title may use one italic word too, sparingly.
+- Use font-display: swap, preload the fonts, enable text-wrap: balance on headings and text-wrap: pretty on paragraphs.
+
+=== LAYOUT & SPACE ===
+- Max content width ~1200px, 12-column grid, generous vertical rhythm (section padding 8-12rem desktop, 5-6rem mobile). Whitespace is the main luxury; resist filling space.
+- Subtle hairline borders (1px, low-opacity) instead of heavy shadows.
+- Radius system: 12px cards, 999px pills.
+
+=== BACKGROUND GRID ===
+- A fixed, full-page background grid made with CSS (linear-gradients, 48-64px cells, very low-opacity lines) with a radial mask that fades it out toward the edges.
+- Interactive touch: a soft spotlight that follows the cursor and slightly brightens nearby grid lines (desktop only, throttled via requestAnimationFrame, disabled on touch devices).
+- Tiny "+" crosshair marks at some grid intersections near section boundaries.
+
+=== THEMES + LIGHT/DARK MODE ===
+Provide 5 selectable themes, each with a light AND dark variant (10 total palettes), all with AA-contrast text:
+1. Paper: warm cream background, ink-black text, vermilion accent.
+2. Mono: pure neutral grayscale, a single electric blue accent.
+3. Moss: soft sage background / deep forest dark, lime accent.
+4. Dusk: lavender-tinted light / deep indigo dark, violet-to-pink accent.
+5. Ember: warm sand light / charcoal dark, orange accent.
+- A compact theme switcher in the navbar: a popover with color swatches plus a sun/moon toggle for light/dark. Respect prefers-color-scheme on first load, persist choice in localStorage, and prevent flash of wrong theme.
+- Theme change should animate smoothly (View Transitions API circular reveal where supported, otherwise a 300ms color transition).
+
+=== SIGNATURE DESIGN ELEMENTS (use each with taste, not everywhere) ===
+- Pill above the hero headline: a small status pill with a pulsing green dot + "Available for work" (use a CSS-only pulse, transform/opacity only).
+- Blurry glows: 2-3 large blurred gradient blobs behind the hero using the theme's accent colors, very low opacity, slowly drifting via transform animations. Static fallback on reduced motion.
+- Cream/paper feel: the Paper theme's background has a faint paper grain (tiny pre-rendered noise PNG/SVG at ~4% opacity).
+- Dithering: an ordered (Bayer) dither effect used on the hero visual or a decorative gradient band, rendered on a low-resolution canvas scaled up with image-rendering: pixelated, pausing when off-screen. Project thumbnails get a dithered treatment that resolves to the full-color image on hover.
+- Sparkle icon: used in exactly 2-3 places (near the italic hero word, the availability pill, the footer sign-off), with a gentle rotate/scale on hover.
+- Numbered sections: 01 / About, 02 / Work, 03 / Experience, 04 / Toolkit, 05 / Contact, in mono type, with the number in the section's eyebrow label. A sticky mini progress indicator on the side showing the current section number.
+- Eyebrows: a small mono uppercase label above each section title only (not above every element).
+- Little dots between words: use "·" separators in role lines, tag lists, and footer metadata (e.g. Design · Engineering · Motion).
+- Colored left borders: used on testimonial quotes and project highlight callouts, using the accent color.
+- Three icon cards in a row: used ONCE for "What I do" (3 services), each with a lucide icon, title, 1-2 line description, and a strong hover state.
+- Cards: use them for projects, services, and toolkit (as a bento grid with varied card sizes). Do NOT wrap plain paragraphs or headings in cards.
+- Arrows on buttons: every primary/secondary button has an arrow (↗ or →). On hover, the arrow slides out and a duplicate slides in from the opposite side (smooth, 250ms).
+- Sections fade/slide up gently as they enter the viewport (IntersectionObserver or whileInView, once, stagger children by 60-80ms, transform + opacity only).
+- Any stat-like element must use only real values from my info.
+
+=== SECTIONS ===
+1. Navbar: floating, blurred-glass pill, sticky. Logo/name, links with animated underline, theme switcher, "Contact" button with arrow. Collapses into an elegant full-screen menu on mobile with staggered link reveal.
+2. Hero: status pill, huge Instrument Serif headline with one italic word, short subline using · separators, two buttons (View work ↗, Download resume ↓), background grid + glows + dithering accent. Headline reveals word-by-word (masked slide-up).
+3. 01 About: large editorial paragraph where key phrases highlight on scroll (opacity 0.3 to 1 word-by-word as you scroll), small portrait with a dither-to-color hover, location and local time (live clock).
+4. 02 Selected Work: large project cards in a 2-column staggered layout. Each card: dithered thumbnail that resolves to color on hover, custom cursor bubble that says "View", title, year, role, tags separated by ·, arrow that rotates 45deg. Cards tilt slightly in 3D toward the cursor with a moving spotlight border. Clicking opens a clean case-study page/modal with smooth shared-element transitions.
+5. What I do: the three-icon-card row.
+6. 03 Experience: minimal vertical timeline with hairlines, company/role/date in mono, rows highlight on hover and expand to show the summary.
+7. 04 Toolkit: bento grid of tools/skills; infinite marquee of tool names (pauses on hover).
+8. Testimonials (only if provided): single large quote with an accent left border, crossfade between quotes.
+9. 05 Contact: giant "Let's talk" style headline with one italic word, a magnetic email button that copies the address to the clipboard and shows a small toast, social links with arrow hover effects.
+10. Footer: name, © year, socials, local time, "Back to top" arrow, sparkle sign-off, theme switcher repeat.
+
+=== MICRO-INTERACTIONS (everywhere) ===
+- Magnetic buttons (subtle pull toward cursor within ~80px, desktop only).
+- Custom cursor: small dot with a trailing ring that grows on links, shows labels on projects ("View"), and hides on touch devices.
+- Text scramble/letter-roll effect on nav links and buttons on hover.
+- Cards: lift 4px, border brightens, inner glow follows the cursor.
+- Links: animated underline that draws left-to-right and retracts right.
+- Images: slow 1.04 scale on hover inside overflow-hidden mask.
+- Scroll progress bar at the top (accent color, 2px).
+- Smooth inertial scrolling with Lenis; anchor links scroll smoothly.
+- Command palette (Cmd/Ctrl+K) to jump to sections, switch theme, toggle mode, copy email.
+- Subtle page-load sequence: grid fades in, glows bloom, headline masks up, pill pops in.
+- Easter egg: pressing "T" cycles through themes with a toast naming the theme.
+- Focus-visible states are styled beautifully (accessible ring in accent color).
+
+=== PERFORMANCE & RESPONSIVENESS (non-negotiable) ===
+- Animate only transform and opacity. Avoid layout-thrashing properties. Use will-change sparingly.
+- Pause canvas/dither animations and glows when off-screen (IntersectionObserver) and cap canvas DPR at 1-1.5.
+- Throttle pointer handlers with requestAnimationFrame; disable cursor effects, tilt, and magnetic effects on touch devices.
+- Respect prefers-reduced-motion by disabling parallax, glows drift, scramble, and large reveals.
+- Lazy-load images below the fold, use modern formats, set explicit width/height to prevent layout shift, code-split the case-study routes.
+- Mobile-first: fully fluid from 320px to 2560px, touch targets >= 44px, no horizontal scroll, simplified animations on mobile, menu and theme switcher fully usable by thumb.
+- Target Lighthouse 95+ across Performance, Accessibility, Best Practices, SEO. Semantic HTML, proper heading hierarchy, alt text, aria-labels, good meta/OG tags, favicon.
+
+=== DESIGN REFERENCES FOR TASTE ===
+Aim for the polish of Linear, Vercel, Rauno.me, Brittany Chiang, Paco Coursey, Emil Kowalski's site, and Awwwards studio portfolios: restrained palettes, editorial serif headlines, hairline details, buttery motion. Premium comes from restraint, consistent spacing, and perfect alignment, so prioritize that over adding more effects.
+
+=== DELIVERY ===
+Build the foundation first (tokens, themes, typography, grid background, layout, navbar), then each section in order, then micro-interactions and polish. Keep components modular and reusable (Button, Card, SectionHeader, ThemeSwitcher, Reveal, MagneticWrapper, DitherCanvas). Make every piece of my content easy to edit from a single data file.
